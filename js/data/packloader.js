@@ -74,6 +74,10 @@ const PackLoader = (() => {
         {
             name: "VocabularyDailyRoutinesTime",
             file: "vocabulary/vocabularyDailyRoutinesTime.js"
+        },
+        {
+            name: "VocabularyB2Collocations",
+            file: "vocabulary/vocabularyB2Collocations.js"
         }
 
 
