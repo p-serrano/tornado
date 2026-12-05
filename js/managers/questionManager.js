@@ -222,12 +222,12 @@ const QuestionManager = {
             "cefr",
             "types",
             "grammar",
-            "vocabulary",
-            "custom"
+            "vocabulary"
         ];
 
         const normalized = {};
 
+        // Normalize standard tag categories.
         categories.forEach(category => {
 
             normalized[category] =
@@ -243,6 +243,58 @@ const QuestionManager = {
                     : [];
 
         });
+
+        // CUSTOM supports both legacy arrays and structured objects.
+        const custom = tags.custom;
+
+        if (Array.isArray(custom)) {
+
+            // Legacy format used by manually created questions.
+            normalized.custom = [...new Set(
+                custom
+                    .filter(value =>
+                        typeof value === "string"
+                    )
+                    .map(value => value.trim())
+                    .filter(Boolean)
+            )];
+
+        } else if (
+            custom &&
+            typeof custom === "object"
+        ) {
+
+            // Structured format used by Multiple Choice.
+            normalized.custom = {
+                ...custom,
+
+                ...(Array.isArray(custom.options)
+                    ? {
+                        options: custom.options.map(option => {
+
+                            if (typeof option === "string") {
+                                return option.trim();
+                            }
+
+                            if (
+                                option &&
+                                typeof option === "object"
+                            ) {
+                                return { ...option };
+                            }
+
+                            return option;
+
+                        }).filter(Boolean)
+                    }
+                    : {})
+            };
+
+        } else {
+
+            normalized.custom = [];
+
+        }
 
         return normalized;
 

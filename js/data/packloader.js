@@ -123,6 +123,10 @@ const PackLoader = (() => {
         return (hash >>> 0).toString(16);
     }
 
+    const PACK_SYNC_VERSIONS = {
+        vocabulary_b2_collocations: 2
+    };
+
     async function loadAndInstallAll() {
         const SYNC_STORAGE_KEY = "tornado_starter_pack_fingerprints";
 
@@ -168,9 +172,21 @@ const PackLoader = (() => {
             }
 
             const fingerprint = getPackFingerprint(pack);
-            const previousFingerprint = fingerprints[pack.id];
 
-            if (previousFingerprint === fingerprint) {
+            const syncVersion =
+                PACK_SYNC_VERSIONS[pack.id] || 1;
+
+            const previousFingerprint =
+                fingerprints[pack.id]?.fingerprint ??
+                fingerprints[pack.id];
+
+            const previousVersion =
+                fingerprints[pack.id]?.version || 1;
+
+            if (
+                previousFingerprint === fingerprint &&
+                previousVersion === syncVersion
+            ) {
                 console.log(
                     `Tornado: "${pack.name}" has not changed.`
                 );
@@ -184,7 +200,10 @@ const PackLoader = (() => {
 
             pack.install();
 
-            updatedFingerprints[pack.id] = fingerprint;
+            updatedFingerprints[pack.id] = {
+                fingerprint,
+                version: syncVersion
+            };
 
             // Save progress after each successfully installed pack.
             localStorage.setItem(
