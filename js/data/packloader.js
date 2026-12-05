@@ -124,7 +124,7 @@ const PackLoader = (() => {
     }
 
     const PACK_SYNC_VERSIONS = {
-        vocabulary_b2_collocations: 2
+        starter_vocabulary_b2_collocations: 2
     };
 
     async function loadAndInstallAll() {
