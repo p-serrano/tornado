@@ -249,7 +249,6 @@ const QuestionManager = {
 
         if (Array.isArray(custom)) {
 
-            // Legacy format used by manually created questions.
             normalized.custom = [...new Set(
                 custom
                     .filter(value =>
@@ -264,7 +263,6 @@ const QuestionManager = {
             typeof custom === "object"
         ) {
 
-            // Structured format used by Multiple Choice.
             normalized.custom = {
                 ...custom,
 
